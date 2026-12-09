@@ -4,8 +4,44 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; style-src 'sha256-QFFpiAl0lcrHTa1jUtPIZzZJFsbbU/naBzk3L2QE7YM='">
     <title>Pizza NFT</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #f5f6f7;
+            --ink: #202427;
+            --muted: #4a555d;
+            --line: #c6ccd1;
+            --accent: #284f3e;
+            --focus: #2563a6;
+            font: 16px/1.5 system-ui, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; padding: 1rem; background: var(--page); color: var(--ink); }
+        main {
+            max-width: 32rem; margin: clamp(1.5rem, 9vh, 5rem) auto 0;
+            padding: clamp(1rem, 5vw, 2rem); background: white;
+            border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: .65rem;
+        }
+        h1 { margin: 0 0 .55rem; font-size: clamp(1.4rem, 4vw, 1.85rem); line-height: 1.25; }
+        p { margin: 0 0 .85rem; }
+        a { color: var(--accent); font-weight: 600; text-underline-offset: .18em; }
+        #wallet { overflow-wrap: anywhere; color: var(--muted); font: .9rem/1.5 ui-monospace, monospace; }
+        form { margin-top: 1.25rem; }
+        label { display: block; margin-bottom: .35rem; font-size: .9rem; font-weight: 650; }
+        input, textarea, button { font: inherit; border: 1px solid var(--line); border-radius: .4rem; }
+        input, textarea { width: 100%; padding: .6rem .7rem; color: var(--ink); background: white; }
+        input, button { min-height: 44px; }
+        textarea { resize: vertical; font-family: ui-monospace, monospace; display: block; margin-bottom: .6rem; }
+        button { padding: .45rem .9rem; color: var(--ink); background: white; cursor: pointer; font-weight: 650; }
+        form button { margin-top: .65rem; background: var(--accent); border-color: var(--accent); color: white; }
+        :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+        #status { margin-top: .75rem; color: var(--muted); }
+        #status:empty { display: none; }
+        #secret { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    </style>
     <script type="module" src="./claim.js"></script>
 </head>
 <body>
